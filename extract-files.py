@@ -136,6 +136,9 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('libbase.so', 'libbase-v33.so'),
     ('vendor/bin/hw/android.hardware.security.keymint-service-qti', 'vendor/lib64/libqtikeymint.so'): blob_fixup()
         .add_needed('android.hardware.security.rkp-V3-ndk.so'),
+    'vendor/etc/init/android.hardware.bluetooth@1.1-service-qti.rc': blob_fixup()
+        .regex_replace(r'\n\s*#ifdef OPLUS_FEATURE_BTAUDIO_LHDC\n(.*\n)*?\s*#endif.*', '')
+        .regex_replace('capabilities BLOCK_SUSPEND NET_ADMIN', 'capabilities BLOCK_SUSPEND NET_ADMIN SYS_NICE'),
     'vendor/etc/media_codecs_kalama.xml': blob_fixup()
         .regex_replace('.*media_codecs_(google_audio|google_c2|google_telephony|google_video).*\n', '')
         .regex_replace('media_codecs_vendor_audio', 'media_codecs_dolby_vision'),
