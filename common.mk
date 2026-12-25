@@ -156,6 +156,7 @@ PRODUCT_PACKAGES += \
 
 # Fingerprint
 PRODUCT_PACKAGES += \
+    android.hardware.biometrics.fingerprint-service.oplus \
     IFAAService
 
 PRODUCT_COPY_FILES += \
